@@ -229,6 +229,29 @@
 		max-width: 100ch;
 	}
 
+
+    /* Lightbox prev/next arrows */
+    .img-modal-nav {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid #c8ccd1;
+        background: rgba(255,255,255,0.95);
+        color: #333;
+        font-size: 20px;
+        line-height: 42px;
+        text-align: center;
+        cursor: pointer;
+        user-select: none;
+        padding: 0;
+        z-index: 2001;
+    }
+    .img-modal-nav.prev { left: 24px; }
+    .img-modal-nav.next { right: 24px; }
+    .img-modal-nav[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -287,7 +310,7 @@
 
             <div class="blank-slate">
                 <h2>Capstone Design Project: VHC Assembly</h2>
-                <p>For millions of people with asthma, a valved holding chamber, or VHC, allows them to maximize their intake of a dose of aerosol asthma medicine from a puffer, rescue inhaler or similar device [1]. Monaghan Medical is a producer of such devices, and maintains an in-house assembly process that conjoins a mask to the holding chamber. Due to supplier issues, excess molding flash occasionally appears on the edges of the silicone masks; when the mask is press fit to the chamber, the flash is at risk of shearing and this flash becomes foreign object debris, or FOD, that contaminates the device. FOD is considered a safety hazard for users of the Flow-Vu AVHC.</p>
+                <p>For millions of people with asthma, a valved holding chamber, or VHC, allows them to maximize their intake of a dose of aerosol asthma medicine from a puffer, rescue inhaler or similar device. Monaghan Medical is a producer of such devices, and maintains an in-house assembly process that conjoins a mask to the holding chamber. Due to supplier issues, excess molding flash occasionally appears on the edges of the silicone masks; when the mask is press fit to the chamber, the flash is at risk of shearing and this flash becomes foreign object debris, or FOD, that contaminates the device. FOD is considered a safety hazard for users of the Flow-Vu AVHC.</p>
 				<p>The team, tasked with eliminating this FOD, tackled this problem with a multi-pronged approach. Four members of the team focused on preventing the creation of FOD – aiming for a prophylactic solution. The other three members worked on developing a second line of defense by developing systems that remove FOD if it was still created. The former suite of solutions consists of a expander that widens the hole of the mask and the closes it around the chamber so that a forceful and shear-producing press-fit is no longer required and poka-yoke fixtures so that ensure the mask and chamber remain in place and in their correct orientations throughout the assembly process, reducing the chance of misalignment-based damage. The latter category of solutions include various ways of removing FOD: an automated brush and a air-based suction device. </p>
 										
             </div>
@@ -303,6 +326,8 @@
 
 <!-- Modal -->
 <div class="img-modal" id="imgModal" aria-hidden="true">
+  <button class="img-modal-nav prev" id="imgModalPrev" aria-label="Previous image">&#10094;</button>
+  <button class="img-modal-nav next" id="imgModalNext" aria-label="Next image">&#10095;</button>
   <div class="img-modal-content" role="dialog" aria-modal="true" aria-label="Image preview">
     <div class="img-modal-close" id="imgModalClose" aria-label="Close">&times;</div>
     <img id="imgModalImage" src="" alt="">
@@ -365,6 +390,41 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
   });
+</script>
+<script>
+  // Lightbox arrows: step through this page's carousel images while enlarged
+  (function () {
+    const track = document.getElementById('carouselTrack');
+    const modal = document.getElementById('imgModal');
+    const modalImg = document.getElementById('imgModalImage');
+    const modalCaption = document.getElementById('imgModalCaption');
+    const prev = document.getElementById('imgModalPrev');
+    const next = document.getElementById('imgModalNext');
+    if (!track || !modal || !prev || !next) return;
+
+    const imgs = Array.from(track.querySelectorAll('img'));
+    let current = 0;
+    if (imgs.length < 2) { prev.hidden = true; next.hidden = true; return; }
+
+    imgs.forEach((img, i) => img.addEventListener('click', () => { current = i; }));
+
+    function show(i) {
+      current = (i + imgs.length) % imgs.length;
+      const img = imgs[current];
+      modalImg.src = img.src;
+      modalImg.alt = img.alt || '';
+      modalCaption.textContent = img.dataset.caption || '';
+    }
+
+    prev.addEventListener('click', (e) => { e.stopPropagation(); show(current - 1); });
+    next.addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
+
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+    });
+  })();
 </script>
 
 </body>
