@@ -258,7 +258,9 @@
                 <div class="carousel" aria-label="Image carousel">
                     <div class="carousel-track" id="carouselTrack">
                         <!-- Replace these with your real images -->
-                        <div class="carousel-slide"><img src="placeholder.jpg" alt="Coming Soon"></div>
+                        <div class="carousel-slide"><img src="disturbance_rejection.gif" alt="Disturbance Rejection"></div>
+						<div class="carousel-slide"><img src="ctrl_sys_diag.png" alt="System Diagram"></div>
+						<div class="carousel-slide"><img src="routh.png" alt="Root locus"></div>
                      
                         
                     </div>
@@ -279,8 +281,28 @@
 
             <div class="blank-slate">
                 <h2>Inverted Pendulum Control System</h2>
-                <p>A controls project, modeled and built in fulfillment of the requirements of Georgia Tech's ME4012 course. Details coming Dec. 2026.</p>
-				<p></p>
+			    <ul>
+			    <li>Designed and built a propeller-driven inverted pendulum that balances by vectoring its thrust, using an analogous idea to that which lands rocket boosters and stabilizes VTOL aircraft.</li>
+			    <li>Hardware: a brushless motor and propeller (driven by an ESC) for thrust, a servo that steers the thrust vector, an AS5600 magnetic encoder that measures pendulum angle, and an Arduino Uno running the controller.</li>
+			    <li>Modeled the plant from measured and estimated parameters (mass, center of mass from SolidWorks, moment of inertia, bearing damping, measured thrust) and derived the open-loop transfer function of an unstable second-order system.</li>
+			    <li>Used Routh-Hurwitz stability bounds and pole placement to design a controller targeting settling time under 0.4&nbsp;s and overshoot under 1%, then moved to a state-space model with an LQR controller.</li>
+			    <li>Team project with Mauricio Sanchez and Zeke Shipman, built with support from the IPaT Prototyping Lab.</li>
+			  </ul>
+			
+			  <h3>Demo Video</h3>
+			  <div class="video-embed" style="position: relative; width: 100%; max-width: 720px; aspect-ratio: 16 / 9;">
+			    <iframe
+			      src="https://www.youtube-nocookie.com/embed/L_ilwMv_-Hg"
+			      title="Thrust-Vectoring Inverted Pendulum demo video"
+			      style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
+			      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+			      referrerpolicy="strict-origin-when-cross-origin"
+			      allowfullscreen
+			      loading="lazy">
+			    </iframe>
+			  </div>
+			  <p><a href="https://www.youtube.com/watch?v=L_ilwMv_-Hg" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></p>
+			</section>
             </div>
         </section>
 
