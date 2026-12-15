@@ -259,8 +259,9 @@
         body { display: block; }
         nav {
             position: fixed;
-            top: 18px;
-            left: 18px;
+            top: 14px;
+            right: 18px;
+            left: auto;
             width: auto;
             height: auto;
             padding: 0;
@@ -273,8 +274,8 @@
         nav h3 {
             margin: 0;
             padding: 0;
-            width: 78px;
-            height: 78px;
+            width: 66px;
+            height: 66px;
             border-bottom: none;
             font-size: 0;            /* hide the word "Contents" visually */
             text-align: center;
@@ -283,16 +284,17 @@
         }
         nav h3::after {
             content: "\2630";        /* hamburger */
-            font-size: 46px;
-            line-height: 78px;
+            font-size: 40px;
+            line-height: 66px;
             color: #333;
         }
-        nav.open h3::after { content: "\2715"; font-size: 40px; }  /* close X */
+        nav.open h3::after { content: "\2715"; font-size: 34px; }  /* close X */
         nav ol {
             display: none;
             position: absolute;
             top: calc(100% + 8px);
-            left: 0;
+            right: 0;
+            left: auto;
             margin: 0;
             padding: 14px 40px 20px 70px;
             white-space: nowrap;
@@ -305,7 +307,7 @@
         }
         nav.open ol { display: block; }
         .main-container { width: 100%; }
-        .article { width: 100%; max-width: none; box-sizing: border-box; padding: 110px 40px 20px 40px; }
+        .article { width: 100%; max-width: none; box-sizing: border-box; padding: 20px 110px 20px 40px; }
         .right-margin { display: none; }
         [id] { scroll-margin-top: 20px; }
     }

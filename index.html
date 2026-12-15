@@ -246,8 +246,9 @@
         body { display: block; }
         nav {
             position: fixed;
-            top: 18px;
-            left: 18px;
+            top: 14px;
+            right: 18px;
+            left: auto;
             width: auto;
             height: auto;
             padding: 0;
@@ -260,8 +261,8 @@
         nav h3 {
             margin: 0;
             padding: 0;
-            width: 78px;
-            height: 78px;
+            width: 66px;
+            height: 66px;
             border-bottom: none;
             font-size: 0;            /* hide the word "Contents" visually */
             text-align: center;
@@ -270,16 +271,17 @@
         }
         nav h3::after {
             content: "\2630";        /* hamburger */
-            font-size: 46px;
-            line-height: 78px;
+            font-size: 40px;
+            line-height: 66px;
             color: #333;
         }
-        nav.open h3::after { content: "\2715"; font-size: 40px; }  /* close X */
+        nav.open h3::after { content: "\2715"; font-size: 34px; }  /* close X */
         nav ol {
             display: none;
             position: absolute;
             top: calc(100% + 8px);
-            left: 0;
+            right: 0;
+            left: auto;
             margin: 0;
             padding: 14px 40px 20px 70px;
             white-space: nowrap;
@@ -292,7 +294,7 @@
         }
         nav.open ol { display: block; }
         .main-container { width: 100%; }
-        .article { width: 100%; max-width: none; box-sizing: border-box; padding: 110px 40px 20px 40px; }
+        .article { width: 100%; max-width: none; box-sizing: border-box; padding: 20px 110px 20px 40px; }
         .right-margin { display: none; }
         [id] { scroll-margin-top: 20px; }
     }
@@ -375,25 +377,18 @@
 		
 		  <h3 class="subsection" id="prof-academic">Professional &amp; Academic</h3>
 		  <div class="photo-gallery">
-		    <figure class="gallery-item">
-		      <a href="haptics.html">
-		        <img src="haptics_arm.jpg" alt="Haptics for Sensory Feedback in Pediatric Prosthetics">
-		      </a>
-		      <figcaption>Haptics for Sensory Feedback in Pediatric Prosthetics</figcaption>
-		    </figure>
-		
-		    <figure class="gallery-item">
-		      <a href="robot_arm.html">
-		        <img src="robot1.jpg" alt="“Threading the Loop” – Laparoscopic Surgical Skill with Robot Arm">
-		      </a>
-		      <figcaption>“Threading the Loop” – Laparoscopic Surgical Skill with Robot Arm</figcaption>
-		    </figure>
 		
 		    <figure class="gallery-item">
 		      <a href="mech_design.html">
 		        <img src="mech_design_cover.jpg" alt="Mechanical Design + CAD with SolidWorks/NX">
 		      </a>
 		      <figcaption>Mechanical Design + CAD with SolidWorks/NX</figcaption>
+		    </figure>
+		    <figure class="gallery-item">
+		      <a href="haptics.html">
+		        <img src="haptics_arm.jpg" alt="Haptics for Sensory Feedback in Pediatric Prosthetics">
+		      </a>
+		      <figcaption>Haptics for Sensory Feedback in Pediatric Prosthetics</figcaption>
 		    </figure>
 
 			<figure class="gallery-item">
@@ -404,6 +399,13 @@
 		    </figure>
 		
 		    <figure class="gallery-item">
+		      <a href="robot_arm.html">
+		        <img src="robot1.jpg" alt="“Threading the Loop” – Laparoscopic Surgical Skill with Robot Arm">
+		      </a>
+		      <figcaption>“Threading the Loop” – Laparoscopic Surgical Skill with Robot Arm</figcaption>
+		    </figure>
+		
+		    <figure class="gallery-item">
 		      <a href="ml.html">
 		        <img src="myothalmic.png" alt="ML Prediction of Hand Gesture Intention Using sEMG Signals">
 		      </a>
@@ -411,17 +413,17 @@
 		    </figure>
 		
 		    <figure class="gallery-item">
-		      <a href="hip.html">
-		        <img src="hip.png" alt="Finite Element Modeling of Pelvic Fracture Fixation">
-		      </a>
-		      <figcaption>Finite Element Modeling of Pelvic Fracture Fixation</figcaption>
-		    </figure>
-		
-		    <figure class="gallery-item">
 		      <a href="AT.html">
 		        <img src="ppstn.png" alt="Portable Postural Support Assistive Device">
 		      </a>
 		      <figcaption>Portable Postural Support Assistive Device</figcaption>
+		    </figure>
+		
+		    <figure class="gallery-item">
+		      <a href="hip.html">
+		        <img src="hip.png" alt="Finite Element Modeling of Pelvic Fracture Fixation">
+		      </a>
+		      <figcaption>Finite Element Modeling of Pelvic Fracture Fixation</figcaption>
 		    </figure>
 		
 		    <figure class="gallery-item">
