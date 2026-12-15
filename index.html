@@ -294,13 +294,15 @@
         }
         nav.open ol { display: block; }
         .main-container { width: 100%; }
-        .article { width: 100%; max-width: none; box-sizing: border-box; padding: 20px 110px 20px 40px; }
+        .article { width: 100%; max-width: none; box-sizing: border-box; padding: 20px 40px; }
         .right-margin { display: none; }
         [id] { scroll-margin-top: 20px; }
-        /* Text 1.5x (all font sizes are em/rem-based) */
-        html { font-size: 150%; }
+        /* Text 2.25x (all font sizes are em/rem-based) */
+        html { font-size: 225%; }
+        .infobox { font-size: 0.6em; margin-top: 140px; }  /* previous phone text size; starts below the big title */
+        .article h2 { max-width: none; }     /* let headings use the full width */
         header h1 { white-space: nowrap; }   /* keep the page title on one line */
-        nav ol { font-size: 1.07em; }          /* keep menu at its existing size */
+        nav ol { font-size: 26px; }            /* keep menu at its existing size */
         /* Home: 2 projects per row */
         #projects .photo-gallery { grid-template-columns: repeat(2, 1fr); }
         #projects .gallery-item img { height: 290px; }
@@ -358,10 +360,10 @@
 			
 			<p><strong>Focus areas:</strong></p>
 			  <ul>
-				<li>Surgical Robotics</li>
-				<li>Space Suits and Life-Support Systems</li>
+				<li>Surgical Robotics and Instrumentation</li>
 				<li>EMG-controlled robotic prosthetics</li>
 				<li>Assistive Tech</li>
+				<li>Space Suits and Life-Support Systems</li>
 				<li>Medical device manufacturing</li>
 			  </ul>
 			
